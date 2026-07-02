@@ -18,6 +18,12 @@ API compatibility with `mschart` 0.5.0 and adds new native chart features.
   end-cap style; and custom line styling. This exposes the native `c:errBars`
   chart element (previously only achievable with a fake stock-chart workaround).
 
+* `chart_multilevel_axis()` turns the category axis of a bar, line or area
+  chart into a native multi-level (two-row) category axis, rendering stacked
+  rows of labels with the outer levels merged across the categories they span.
+  This exposes the native `c:multiLvlStrRef` chart element (issues #75 and #103),
+  which the original package could not produce.
+
 ## Package
 
 * Rebranded from `mschart` to `mschart2`. All original authorship and the

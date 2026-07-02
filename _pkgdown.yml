@@ -41,6 +41,7 @@ reference:
     - chart_table
     - chart_trendline
     - chart_error_bars
+    - chart_multilevel_axis
     - chart_fill_ggplot2
     - theme_ggplot2
   - title: Global visual settings
