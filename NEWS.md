@@ -12,6 +12,12 @@ API compatibility with `mschart` 0.5.0 and adds new native chart features.
   fit equation and R-squared value. This exposes the native `c:trendline`
   chart element (previously only achievable with an R-side workaround).
 
+* `chart_error_bars()` adds native Office error bars to bar, line and scatter
+  chart series. Supports fixed value, percentage, standard deviation, standard
+  error and fully custom plus/minus vectors; plus / minus / both directions;
+  end-cap style; and custom line styling. This exposes the native `c:errBars`
+  chart element (previously only achievable with a fake stock-chart workaround).
+
 ## Package
 
 * Rebranded from `mschart` to `mschart2`. All original authorship and the

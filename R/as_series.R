@@ -192,7 +192,8 @@ as_series <- function(
       line_width = x$series_settings$line_width[y_colname],
       labels_fp = x$series_settings$labels_fp[[y_colname]],
       smooth = x$series_settings$smooth[y_colname],
-      trendline = x$trendlines[[y_colname]]
+      trendline = x$trendlines[[y_colname]],
+      error_bars = x$error_bars[[y_colname]]
     )
     series <- append(series, list(ser))
   }
