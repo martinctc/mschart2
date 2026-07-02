@@ -1,0 +1,14 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^data-src$
+^examples$
+^README\.Rmd$
+^cran-comments\.md$
+^_pkgdown\.yml$
+^revdep$
+^\.github$
+^inst/mediasrc$
+^inst/dev-examples$
+^\.positai$
+^\.claude$
+^inst/data-src$

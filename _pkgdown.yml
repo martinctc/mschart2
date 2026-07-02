@@ -1,0 +1,80 @@
+url: https://github.com/martinctc/mschart2
+
+title: mschart2
+
+development:
+  mode: auto
+
+template:
+  bootstrap: 5
+  theme: breeze-light
+  bootswatch: simplex
+  bslib:
+    pkgdown-nav-height: 100px
+    base_font:
+      google: "Open Sans"
+
+home:
+  links:
+  - text: 'Visit ArData website'
+    href: https://www.ardata.fr
+
+reference:
+  - title: High level functions
+    contents:
+    - mschart2
+    - starts_with("ms_")
+  - title: Global settings
+    contents:
+    - chart_settings
+    - as_bar_stack
+  - title: Axis
+    contents:
+    - starts_with("chart_ax_")
+  - title: Chart titles
+    contents:
+    - chart_labels
+  - title: Series visual settings
+    contents:
+    - starts_with("chart_data_")
+    - chart_labels_text
+    - chart_table
+    - chart_trendline
+    - chart_fill_ggplot2
+    - theme_ggplot2
+  - title: Global visual settings
+    contents:
+    - ends_with("_theme")
+  - title: Send to Microsoft Documents
+    contents:
+    - print.ms_chart
+    - ph_with.ms_chart
+    - sheet_add_drawing.ms_chart
+    - starts_with("body_add")
+  - title: Datasets
+    contents:
+    - browser_data
+    - browser_ts
+    - us_indus_prod
+
+navbar:
+  title: mschart2
+  type: default
+  left:
+  - text: Function reference
+    href: reference/index.html
+  - text: User Documentation
+    href: https://ardata-fr.github.io/officeverse/
+  right:
+  - icon: fa-github fa-lg
+    href: https://github.com/martinctc/mschart2
+
+footer:
+  structure:
+    left: legal
+  components:
+    legal: proudly brought to you by <a href="https://www.ardata.fr">ArData</a>
+
+authors:
+  David Gohel:
+    href: https://www.ardata.fr
