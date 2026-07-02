@@ -193,7 +193,8 @@ as_series <- function(
       labels_fp = x$series_settings$labels_fp[[y_colname]],
       smooth = x$series_settings$smooth[y_colname],
       trendline = x$trendlines[[y_colname]],
-      error_bars = x$error_bars[[y_colname]]
+      error_bars = x$error_bars[[y_colname]],
+      dlbl_overrides = x$dlbl_overrides[[y_colname]]
     )
     series <- append(series, list(ser))
   }

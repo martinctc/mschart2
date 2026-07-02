@@ -48,6 +48,7 @@ to_pml.ms_barchart <- function(
 
     label_settings <- x$label_settings
     label_settings$labels_fp <- serie$labels_fp
+    label_settings$dlbl_points <- serie$dlbl_overrides
 
     if (!is.null(x$label_cols)) {
       label_pml <- to_pml(serie$label)
@@ -154,6 +155,7 @@ to_pml.ms_linechart <- function(
 
       label_settings <- x$label_settings
       label_settings$labels_fp <- serie$labels_fp
+      label_settings$dlbl_points <- serie$dlbl_overrides
 
       if (!is.null(x$label_cols)) {
         label_pml <- to_pml(serie$label)
@@ -366,6 +368,7 @@ to_pml.ms_radarchart <- function(
 
       label_settings <- x$label_settings
       label_settings$labels_fp <- serie$labels_fp
+      label_settings$dlbl_points <- serie$dlbl_overrides
 
       label_pml <- ""
       if (!is.null(x$label_cols)) {
@@ -445,6 +448,7 @@ to_pml.ms_bubblechart <- function(
 
     label_settings <- x$label_settings
     label_settings$labels_fp <- serie$labels_fp
+    label_settings$dlbl_points <- serie$dlbl_overrides
 
     label_pml <- ""
     if (!is.null(x$label_cols) && !is.null(serie$label)) {
@@ -524,6 +528,7 @@ to_pml.ms_areachart <- function(
 
     label_settings <- x$label_settings
     label_settings$labels_fp <- serie$labels_fp
+    label_settings$dlbl_points <- serie$dlbl_overrides
 
     if (!is.null(x$label_cols)) {
       label_pml <- to_pml(serie$label)
@@ -655,6 +660,7 @@ to_pml.ms_scatterchart <- function(
 
       label_settings <- x$label_settings
       label_settings$labels_fp <- serie$labels_fp
+      label_settings$dlbl_points <- serie$dlbl_overrides
 
       if (!is.null(x$label_cols)) {
         label_pml <- to_pml(serie$label)
@@ -747,6 +753,7 @@ to_pml.ms_piechart <- function(
 
     label_settings <- x$label_settings
     label_settings$labels_fp <- serie$labels_fp
+    label_settings$dlbl_points <- serie$dlbl_overrides
 
     label_pml <- if (!is.null(x$label_cols)) to_pml(serie$label) else ""
 

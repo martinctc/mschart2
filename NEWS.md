@@ -37,6 +37,13 @@ API compatibility with `mschart` 0.5.0 and adds new native chart features.
   charts with labels pushed outside the slices (issue #69, previously
   answered "Sorry, no" upstream).
 
+* `chart_labels_at()` gives per-point control over individual data labels:
+  delete a single label, or restyle it with a custom number format, position
+  and/or text formatting, targeting one series or all series. This exposes the
+  native per-point `c:dLbl` (`c:delete`, `c:numFmt`, `c:dLblPos`, `c:txPr`)
+  elements (issues #62 and #67, previously answered "I will not implement this"
+  upstream).
+
 ## Package
 
 * Rebranded from `mschart` to `mschart2`. All original authorship and the

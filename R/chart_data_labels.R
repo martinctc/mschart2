@@ -85,6 +85,7 @@ to_pml.labels_options <- function(
 
   str_ <- paste0(
     "<c:dLbls>",
+    dlbl_points_pml(x$dlbl_points, x, with_position = with_position),
     sprintf(
       "<c:numFmt formatCode=\"%s\" sourceLinked=\"0\"/>",
       htmlEscape(x$num_fmt, attribute = TRUE)
