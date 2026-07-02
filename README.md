@@ -45,6 +45,39 @@ chartEx charts (Office 2016+): `ms_boxplotchart()`, `ms_funnelchart()`,
 Classical charts can be combined on the same plot area with
 `ms_chart_combine()`.
 
+## New native features in mschart2
+
+`mschart2` adds several chart elements that the original package could
+not produce. Each is a small helper applied to an existing chart object:
+
+``` r
+library(officer)
+
+# Trendline (regression / fit line) on a scatter or line series
+scatter <- ms_scatterchart(data = mtcars, x = "wt", y = "mpg")
+scatter <- chart_trendline(scatter, type = "linear", dispRSqr = TRUE)
+
+# Error bars (fixed value, percentage, std dev / error, or custom vectors)
+bars <- ms_barchart(
+  data = data.frame(cat = c("A", "B", "C"), val = c(4, 7, 5)),
+  x = "cat", y = "val"
+)
+bars <- chart_error_bars(bars, type = "stdDev", value = 1)
+
+# Multi-level (nested) category axis, e.g. Quarter grouped under Year
+nested <- data.frame(
+  year    = rep(c("2023", "2024"), each = 4),
+  quarter = rep(c("Q1", "Q2", "Q3", "Q4"), 2),
+  sales   = c(10, 12, 9, 14, 11, 13, 12, 16)
+)
+nc <- ms_barchart(data = nested, x = "quarter", y = "sales")
+nc <- chart_multilevel_axis(nc, levels = c("year", "quarter"))
+```
+
+All three render as genuine, editable Microsoft Office chart elements,
+so they remain live when the underlying data is refreshed in the
+document.
+
 ## Example
 
 This is a basic example which shows you how to create a bar chart.
