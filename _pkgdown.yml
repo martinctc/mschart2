@@ -41,6 +41,7 @@ reference:
     - chart_labels_text
     - chart_labels_leaders
     - chart_labels_at
+    - chart_reference_line
     - chart_table
     - chart_trendline
     - chart_error_bars

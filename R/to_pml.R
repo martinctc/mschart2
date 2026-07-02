@@ -93,7 +93,8 @@ to_pml.ms_barchart <- function(
     sprintf("<c:overlap val=\"%.0f\"/>", x$options$overlap),
     x_ax_id,
     y_ax_id,
-    "</c:barChart>"
+    "</c:barChart>",
+    reference_lines_pml(x, series, id_x, id_y)
   )
 }
 
@@ -199,7 +200,8 @@ to_pml.ms_linechart <- function(
     to_pml(x$label_settings),
     x_ax_id,
     y_ax_id,
-    "</c:lineChart>"
+    "</c:lineChart>",
+    reference_lines_pml(x, series, id_x, id_y)
   )
 }
 

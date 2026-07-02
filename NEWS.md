@@ -44,6 +44,13 @@ API compatibility with `mschart` 0.5.0 and adds new native chart features.
   elements (issues #62 and #67, previously answered "I will not implement this"
   upstream).
 
+* `chart_reference_line()` adds a horizontal reference / target line at a
+  constant value to a bar or line chart (for a budget, target, threshold or
+  average). The line is drawn natively as a constant-value line series sharing
+  the chart's axes, so it stays a real editable chart element. Call it several
+  times to add more than one line (issue #42, previously declined as
+  "can't be done" upstream).
+
 ## Package
 
 * Rebranded from `mschart` to `mschart2`. All original authorship and the
