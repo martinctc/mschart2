@@ -51,6 +51,13 @@ API compatibility with `mschart` 0.5.0 and adds new native chart features.
   times to add more than one line (issue #42, previously declined as
   "can't be done" upstream).
 
+* `chart_title()` gives rich control over the chart title block: set the
+  title text, add a native subtitle line (a second paragraph inside the same
+  `c:title`), control horizontal alignment (left / center / right), overlay
+  the title on the plot area, rotate it, position it manually, and style the
+  title and subtitle independently. This closes the request for left-aligned
+  titles (issue #26) and adds subtitles (issue #37).
+
 ## Package
 
 * Rebranded from `mschart` to `mschart2`. All original authorship and the

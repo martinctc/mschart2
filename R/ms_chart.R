@@ -1280,7 +1280,16 @@ format.ms_chart <- function(
   node <- xml_find_first(xml_doc, "//c:plotArea")
   xml_replace(node, as_xml_document(xml_elt))
 
-  if (!is.null(x$labels[["title"]])) {
+  if (!is.null(x$title_settings)) {
+    chartnode <- xml_find_first(xml_doc, "//c:chart")
+    title_ <- rich_title_pml(
+      x$title_settings,
+      x$theme,
+      ns,
+      x$labels[["title"]]
+    )
+    xml_add_child(chartnode, as_xml_document(title_), .where = 0)
+  } else if (!is.null(x$labels[["title"]])) {
     chartnode <- xml_find_first(xml_doc, "//c:chart")
     title_ <- "<c:title %s><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr/></a:pPr><a:r>%s<a:t>%s</a:t></a:r></a:p></c:rich></c:tx><c:layout/><c:overlay val=\"0\"/></c:title>"
     title_ <- sprintf(
