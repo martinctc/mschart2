@@ -1,0 +1,324 @@
+# mschart2 R package
+
+[![R build
+status](https://github.com/martinctc/mschart2/workflows/R-CMD-check/badge.svg)](https://github.com/martinctc/mschart2/actions)
+![Active](https://www.repostatus.org/badges/latest/active.svg)![Experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)
+
+> **`mschart2` is an experimental add-on build on top of the original
+> [`mschart`](https://github.com/ardata-fr/mschart) package.** It is not
+> a replacement for, nor is it affiliated with, the original project.
+> All of the heavy lifting was done by David Gohel and the contributors
+> at [ArData](https://www.ardata.fr) — this fork simply tries to build a
+> few extra features on top of their excellent work. We are enormously
+> grateful for what they have created and shared with the community. See
+> [Acknowledgements](#acknowledgements) below.
+
+`mschart2` is a drop-in successor to the
+[`mschart`](https://github.com/ardata-fr/mschart) package. It provides a
+framework for easily creating charts for ‘Microsoft PowerPoint’
+presentations, ‘Microsoft Word’ documents and ‘Microsoft Excel’
+workbooks. It has to be used with package
+[`officer`](https://davidgohel.github.io/officer/) that will produce the
+charts in new or existing PowerPoint, Word or Excel files. With
+‘Microsoft Charts’, the data is integrated into the document and linked
+to the chart. The result can be edited, annotated and resized. If the
+data is updated in the document, the chart is also updated.
+
+`mschart2` keeps the full `mschart` API and adds native chart features
+that were previously unavailable, including trendlines, error bars and
+multi-level (nested) category axes.
+
+## Chart types
+
+Classical charts (Office 2007+):
+[`ms_barchart()`](https://github.com/martinctc/mschart2/reference/ms_barchart.md),
+[`ms_linechart()`](https://github.com/martinctc/mschart2/reference/ms_linechart.md),
+[`ms_areachart()`](https://github.com/martinctc/mschart2/reference/ms_areachart.md),
+[`ms_scatterchart()`](https://github.com/martinctc/mschart2/reference/ms_scatterchart.md),
+[`ms_piechart()`](https://github.com/martinctc/mschart2/reference/ms_piechart.md),
+[`ms_bubblechart()`](https://github.com/martinctc/mschart2/reference/ms_bubblechart.md),
+[`ms_radarchart()`](https://github.com/martinctc/mschart2/reference/ms_radarchart.md),
+[`ms_stockchart()`](https://github.com/martinctc/mschart2/reference/ms_stockchart.md).
+
+chartEx charts (Office 2016+):
+[`ms_boxplotchart()`](https://github.com/martinctc/mschart2/reference/ms_boxplotchart.md),
+[`ms_funnelchart()`](https://github.com/martinctc/mschart2/reference/ms_funnelchart.md),
+[`ms_histogramchart()`](https://github.com/martinctc/mschart2/reference/ms_histogramchart.md),
+[`ms_paretochart()`](https://github.com/martinctc/mschart2/reference/ms_paretochart.md),
+[`ms_sunburstchart()`](https://github.com/martinctc/mschart2/reference/ms_sunburstchart.md),
+[`ms_treemapchart()`](https://github.com/martinctc/mschart2/reference/ms_treemapchart.md),
+[`ms_waterfallchart()`](https://github.com/martinctc/mschart2/reference/ms_waterfallchart.md).
+
+Classical charts can be combined on the same plot area with
+[`ms_chart_combine()`](https://github.com/martinctc/mschart2/reference/ms_chart_combine.md).
+
+## New native features in mschart2
+
+`mschart2` adds several chart elements that the original package could
+not produce. Each is a small helper applied to an existing chart object:
+
+``` r
+
+library(officer)
+
+# Trendline (regression / fit line) on a scatter or line series
+scatter <- ms_scatterchart(data = mtcars, x = "wt", y = "mpg")
+scatter <- chart_trendline(scatter, type = "linear", dispRSqr = TRUE)
+
+# Error bars (fixed value, percentage, std dev / error, or custom vectors)
+bars <- ms_barchart(
+  data = data.frame(cat = c("A", "B", "C"), val = c(4, 7, 5)),
+  x = "cat", y = "val"
+)
+bars <- chart_error_bars(bars, type = "stdDev", value = 1)
+
+# Multi-level (nested) category axis, e.g. Quarter grouped under Year
+nested <- data.frame(
+  year    = rep(c("2023", "2024"), each = 4),
+  quarter = rep(c("Q1", "Q2", "Q3", "Q4"), 2),
+  sales   = c(10, 12, 9, 14, 11, 13, 12, 16)
+)
+nc <- ms_barchart(data = nested, x = "quarter", y = "sales")
+nc <- chart_multilevel_axis(nc, levels = c("year", "quarter"))
+```
+
+All three render as genuine, editable Microsoft Office chart elements,
+so they remain live when the underlying data is refreshed in the
+document.
+
+## Example
+
+This is a basic example which shows you how to create a bar chart.
+
+``` r
+
+library(mschart2)
+
+sales <- data.frame(
+  quarter = rep(c("Q1", "Q2", "Q3", "Q4"), each = 2),
+  revenue = c(12, 9, 15, 11, 18, 14, 21, 17),
+  region  = rep(c("EU", "US"), times = 4)
+)
+
+bars <- ms_barchart(
+  data = sales, x = "quarter", y = "revenue", group = "region"
+)
+```
+
+Then use package `officer` to send the object as a chart.
+
+``` r
+
+library(officer)
+doc <- read_pptx()
+doc <- add_slide(doc, layout = "Title and Content", master = "Office Theme")
+doc <- ph_with(doc, value = bars, location = ph_location_fullsize())
+
+print(doc, target = "example.pptx")
+```
+
+The same chart object can be dropped into an Excel sheet with
+[`officer::sheet_add_drawing()`](https://davidgohel.github.io/officer/reference/sheet_add_drawing.html).
+By default the chart’s underlying data is written next to the chart
+automatically.
+
+You can also write the data first with
+[`officer::sheet_write_data()`](https://davidgohel.github.io/officer/reference/sheet_write_data.html)
+and ask the chart to reuse it by passing `write_data = FALSE`. This is
+useful when the data should appear at a specific position, or when
+several charts share the same dataset:
+
+``` r
+
+wb <- read_xlsx()
+wb <- add_sheet(wb, label = "sales")
+
+# 1. Write the data on the sheet at the desired position.
+wb <- sheet_write_data(wb, sheet = "sales", value = bars$data_series,
+                       start_col = 1, start_row = 1)
+
+# 2. Add the chart and tell it to reference the data already in place.
+wb <- sheet_add_drawing(wb, sheet = "sales", value = bars,
+                        write_data = FALSE,
+                        start_col = 1, start_row = 1,
+                        left = 5, top = 0.5, width = 6, height = 4)
+
+print(wb, target = "example.xlsx")
+```
+
+Use `print(your_chart, preview = TRUE)` to open the chart in PowerPoint
+while iterating.
+
+## Installation
+
+You can install the development version from GitHub:
+
+``` r
+
+devtools::install_github("martinctc/mschart2")
+```
+
+## Contributing to the package
+
+### Bug reports
+
+When you file a [bug
+report](https://github.com/martinctc/mschart2/issues), please spend some
+time making it easy for me to follow and reproduce. The more time you
+spend on making the bug report coherent, the more time I can dedicate to
+investigating the bug as opposed to the bug report.
+
+### Acknowledgements
+
+`mschart2` exists only because of the original
+[`mschart`](https://github.com/ardata-fr/mschart) package created by
+**David Gohel** and the contributors at [ArData](https://www.ardata.fr),
+together with the wider
+[officeverse](https://ardata-fr.github.io/officeverse/) ecosystem
+(`officer` and friends). Their work is what makes native, editable
+Microsoft Office charts from R possible at all.
+
+This project is an experimental, community add-on that stands entirely
+on the shoulders of that work. We are deeply grateful for the years of
+effort, generosity and open-source stewardship the original authors have
+put in, and our only aim here is to build a few additional features on
+top of what they have so kindly shared. All original authorship,
+contributors and the MIT license are retained. If you find `mschart2`
+useful, please consider starring and supporting the [original
+project](https://github.com/ardata-fr/mschart) first.
+
+# Package index
+
+## High level functions
+
+- [`mschart2`](https://github.com/martinctc/mschart2/reference/mschart2.md)
+  [`mschart2-package`](https://github.com/martinctc/mschart2/reference/mschart2.md)
+  [`mschart`](https://github.com/martinctc/mschart2/reference/mschart2.md)
+  : mschart2: Chart Generation for 'Microsoft Word', 'Microsoft Excel'
+  and 'Microsoft PowerPoint' Documents
+- [`ms_areachart()`](https://github.com/martinctc/mschart2/reference/ms_areachart.md)
+  : Areachart object
+- [`ms_barchart()`](https://github.com/martinctc/mschart2/reference/ms_barchart.md)
+  : Barchart object
+- [`ms_boxplotchart()`](https://github.com/martinctc/mschart2/reference/ms_boxplotchart.md)
+  : Boxplot chart object
+- [`ms_bubblechart()`](https://github.com/martinctc/mschart2/reference/ms_bubblechart.md)
+  : Bubblechart object
+- [`ms_chart_combine()`](https://github.com/martinctc/mschart2/reference/ms_chart_combine.md)
+  : Combined chart object
+- [`ms_funnelchart()`](https://github.com/martinctc/mschart2/reference/ms_funnelchart.md)
+  : Funnel chart object
+- [`ms_histogramchart()`](https://github.com/martinctc/mschart2/reference/ms_histogramchart.md)
+  : Histogram chart object
+- [`ms_linechart()`](https://github.com/martinctc/mschart2/reference/ms_linechart.md)
+  : Linechart object
+- [`ms_paretochart()`](https://github.com/martinctc/mschart2/reference/ms_paretochart.md)
+  : Pareto chart object
+- [`ms_piechart()`](https://github.com/martinctc/mschart2/reference/ms_piechart.md)
+  : Piechart object
+- [`ms_radarchart()`](https://github.com/martinctc/mschart2/reference/ms_radarchart.md)
+  : Radarchart object
+- [`ms_scatterchart()`](https://github.com/martinctc/mschart2/reference/ms_scatterchart.md)
+  : Scatterchart object
+- [`ms_stockchart()`](https://github.com/martinctc/mschart2/reference/ms_stockchart.md)
+  : Stockchart object
+- [`ms_sunburstchart()`](https://github.com/martinctc/mschart2/reference/ms_sunburstchart.md)
+  : Sunburst chart object
+- [`ms_treemapchart()`](https://github.com/martinctc/mschart2/reference/ms_treemapchart.md)
+  : Treemap chart object
+- [`ms_waterfallchart()`](https://github.com/martinctc/mschart2/reference/ms_waterfallchart.md)
+  : Waterfall chart object
+
+## Global settings
+
+- [`chart_settings()`](https://github.com/martinctc/mschart2/reference/chart_settings.md)
+  : Set chart options
+- [`as_bar_stack()`](https://github.com/martinctc/mschart2/reference/as_bar_stack.md)
+  : Set a barchart as a stacked barchart
+
+## Axis
+
+- [`chart_ax_x()`](https://github.com/martinctc/mschart2/reference/chart_ax_x.md)
+  : X axis settings
+- [`chart_ax_y()`](https://github.com/martinctc/mschart2/reference/chart_ax_y.md)
+  : Y axis settings
+- [`fmt_number()`](https://github.com/martinctc/mschart2/reference/num_formats.md)
+  [`fmt_percent()`](https://github.com/martinctc/mschart2/reference/num_formats.md)
+  [`fmt_thousands()`](https://github.com/martinctc/mschart2/reference/num_formats.md)
+  [`fmt_millions()`](https://github.com/martinctc/mschart2/reference/num_formats.md)
+  [`fmt_billions()`](https://github.com/martinctc/mschart2/reference/num_formats.md)
+  [`fmt_currency()`](https://github.com/martinctc/mschart2/reference/num_formats.md)
+  [`fmt_scientific()`](https://github.com/martinctc/mschart2/reference/num_formats.md)
+  : Axis and label number-format helpers
+
+## Chart titles
+
+- [`chart_labels()`](https://github.com/martinctc/mschart2/reference/chart_labels.md)
+  : Modify axis and plot labels
+
+## Series visual settings
+
+- [`chart_data_fill()`](https://github.com/martinctc/mschart2/reference/chart_data_fill.md)
+  : Modify fill colour
+- [`chart_data_labels()`](https://github.com/martinctc/mschart2/reference/chart_data_labels.md)
+  : Modify data labels settings
+- [`chart_data_line_style()`](https://github.com/martinctc/mschart2/reference/chart_data_line_style.md)
+  : Modify line style
+- [`chart_data_line_width()`](https://github.com/martinctc/mschart2/reference/chart_data_line_width.md)
+  : Modify line width
+- [`chart_data_size()`](https://github.com/martinctc/mschart2/reference/chart_data_size.md)
+  : Modify symbol size
+- [`chart_data_smooth()`](https://github.com/martinctc/mschart2/reference/chart_data_smooth.md)
+  : Smooth series
+- [`chart_data_stroke()`](https://github.com/martinctc/mschart2/reference/chart_data_stroke.md)
+  : Modify marker stroke colour
+- [`chart_data_symbol()`](https://github.com/martinctc/mschart2/reference/chart_data_symbol.md)
+  : Modify symbol
+- [`chart_labels_text()`](https://github.com/martinctc/mschart2/reference/chart_labels_text.md)
+  : Modify labels font settings
+- [`chart_labels_leaders()`](https://github.com/martinctc/mschart2/reference/chart_labels_leaders.md)
+  : Show and style data-label leader lines
+- [`chart_labels_at()`](https://github.com/martinctc/mschart2/reference/chart_labels_at.md)
+  : Delete or restyle individual data labels
+- [`chart_reference_line()`](https://github.com/martinctc/mschart2/reference/chart_reference_line.md)
+  : Add a reference / target line to a bar or line chart
+- [`chart_table()`](https://github.com/martinctc/mschart2/reference/chart_table.md)
+  : Data table settings
+- [`chart_trendline()`](https://github.com/martinctc/mschart2/reference/chart_trendline.md)
+  : Add a native Office trendline to chart series
+- [`chart_error_bars()`](https://github.com/martinctc/mschart2/reference/chart_error_bars.md)
+  : Add native Office error bars to chart series
+- [`chart_multilevel_axis()`](https://github.com/martinctc/mschart2/reference/chart_multilevel_axis.md)
+  : Multi-level (two-row) category axis
+- [`chart_fill_ggplot2()`](https://github.com/martinctc/mschart2/reference/chart_fill_ggplot2.md)
+  : Apply ggplot2 color scale
+- [`theme_ggplot2()`](https://github.com/martinctc/mschart2/reference/theme_ggplot2.md)
+  : Apply ggplot2 theme
+
+## Global visual settings
+
+- [`set_theme()`](https://github.com/martinctc/mschart2/reference/set_theme.md)
+  [`mschart_theme()`](https://github.com/martinctc/mschart2/reference/set_theme.md)
+  [`chart_theme()`](https://github.com/martinctc/mschart2/reference/set_theme.md)
+  : Set chart theme
+
+## Send to Microsoft Documents
+
+- [`print(`*`<ms_chart>`*`)`](https://github.com/martinctc/mschart2/reference/print.ms_chart.md)
+  : Print method for ms_chart
+- [`ph_with(`*`<ms_chart>`*`)`](https://github.com/martinctc/mschart2/reference/ph_with.ms_chart.md)
+  : Add a MS Chart output into a PowerPoint object
+- [`sheet_add_drawing(`*`<ms_chart>`*`)`](https://github.com/martinctc/mschart2/reference/sheet_add_drawing.ms_chart.md)
+  : Add an ms_chart to an Excel sheet
+- [`body_add_chart()`](https://github.com/martinctc/mschart2/reference/body_add_chart.md)
+  : Add a chart to a Word document
+
+## Datasets
+
+- [`browser_data`](https://github.com/martinctc/mschart2/reference/browser_data.md)
+  : Dummy dataset for barchart
+- [`browser_ts`](https://github.com/martinctc/mschart2/reference/browser_ts.md)
+  : Dummy dataset for time series charts
+- [`us_indus_prod`](https://github.com/martinctc/mschart2/reference/us_indus_prod.md)
+  : Index of US Industrial Production
+
