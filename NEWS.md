@@ -24,6 +24,13 @@ API compatibility with `mschart` 0.5.0 and adds new native chart features.
   This exposes the native `c:multiLvlStrRef` chart element (issues #75 and #103),
   which the original package could not produce.
 
+* Number-format helpers `fmt_number()`, `fmt_percent()`, `fmt_thousands()`,
+  `fmt_millions()`, `fmt_billions()`, `fmt_currency()` and `fmt_scientific()`
+  build Office number-format codes for use with the `num_fmt` argument of
+  `chart_ax_x()`, `chart_ax_y()` and `chart_data_labels()`. These wrap the
+  clunky raw Excel format strings (issue #98) so, for example, a millions
+  axis is `fmt_millions(1)` instead of `#,##0.0,,"M"`.
+
 ## Package
 
 * Rebranded from `mschart` to `mschart2`. All original authorship and the

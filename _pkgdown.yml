@@ -31,6 +31,7 @@ reference:
   - title: Axis
     contents:
     - starts_with("chart_ax_")
+    - num_formats
   - title: Chart titles
     contents:
     - chart_labels
