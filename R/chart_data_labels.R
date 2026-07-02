@@ -98,6 +98,7 @@ to_pml.labels_options <- function(
     sprintf("<c:showPercent val=\"%.0f\"/>", x$show_percent),
     sprintf("<c:showBubbleSize val=\"%.0f\"/>", FALSE),
     sprintf("<c:separator val=\"%s\"/>", htmlEscape(x$separator, attribute = TRUE)),
+    leader_lines_pml(x),
     if (show_label) {
       paste0(
         "<c:extLst>",

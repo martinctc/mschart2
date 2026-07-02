@@ -39,6 +39,7 @@ reference:
     contents:
     - starts_with("chart_data_")
     - chart_labels_text
+    - chart_labels_leaders
     - chart_table
     - chart_trendline
     - chart_error_bars

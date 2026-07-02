@@ -31,6 +31,12 @@ API compatibility with `mschart` 0.5.0 and adds new native chart features.
   clunky raw Excel format strings (issue #98) so, for example, a millions
   axis is `fmt_millions(1)` instead of `#,##0.0,,"M"`.
 
+* `chart_labels_leaders()` enables native data-label leader lines and
+  optionally styles the connecting line, exposing the `c:showLeaderLines` /
+  `c:leaderLines` chart elements. Especially useful for pie and doughnut
+  charts with labels pushed outside the slices (issue #69, previously
+  answered "Sorry, no" upstream).
+
 ## Package
 
 * Rebranded from `mschart` to `mschart2`. All original authorship and the
