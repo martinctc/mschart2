@@ -66,6 +66,8 @@
 
 - [`chart_labels()`](https://github.com/martinctc/mschart2/reference/chart_labels.md)
   : Modify axis and plot labels
+- [`chart_title()`](https://github.com/martinctc/mschart2/reference/chart_title.md)
+  : Rich chart title, subtitle and alignment
 
 ## Series visual settings
 

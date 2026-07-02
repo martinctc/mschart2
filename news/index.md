@@ -81,6 +81,17 @@ features.
   [\#42](https://github.com/martinctc/mschart2/issues/42), previously
   declined as “can’t be done” upstream).
 
+- [`chart_title()`](https://github.com/martinctc/mschart2/reference/chart_title.md)
+  gives rich control over the chart title block: set the title text, add
+  a native subtitle line (a second paragraph inside the same `c:title`),
+  control horizontal alignment (left / center / right), overlay the
+  title on the plot area, rotate it, position it manually, and style the
+  title and subtitle independently. This closes the request for
+  left-aligned titles (issue
+  [\#26](https://github.com/martinctc/mschart2/issues/26)) and adds
+  subtitles (issue
+  [\#37](https://github.com/martinctc/mschart2/issues/37)).
+
 ### Package
 
 - Rebranded from `mschart` to `mschart2`. All original authorship and
