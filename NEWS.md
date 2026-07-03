@@ -66,6 +66,15 @@ API compatibility with `mschart` 0.5.0 and adds new native chart features.
   custom font styling and vertical position. This completes the footer half
   of issue #37.
 
+* `chart_font()` applies a font family - and, optionally, a size, colour,
+  bold or italic - to *every* text element of a chart (title, subtitle, axis
+  titles, axis tick labels, legend, data table and data labels) in a single
+  call, instead of threading an `fp_text()` through every slot of
+  `mschart_theme()`. Only the properties supplied are changed, so the font
+  family can be switched while preserving the theme's relative sizing. Works
+  on classical and chartEx charts. (Axis titles already accept spaces and
+  special characters such as `#`, `&` and parentheses.)
+
 ## Package
 
 * Rebranded from `mschart` to `mschart2`. All original authorship and the
