@@ -38,6 +38,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="articles/mschart2.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Function reference</a></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://ardata-fr.github.io/officeverse/">User Documentation</a></li>
       </ul>
@@ -61,7 +62,8 @@
 <p><strong><code>mschart2</code> is an experimental add-on build on top of the original <a href="https://github.com/ardata-fr/mschart" class="external-link"><code>mschart</code></a> package.</strong> It is not a replacement for, nor is it affiliated with, the original project. All of the heavy lifting was done by David Gohel and the contributors at <a href="https://www.ardata.fr" class="external-link">ArData</a> — this fork simply tries to build a few extra features on top of their excellent work. We are enormously grateful for what they have created and shared with the community. See <a href="#acknowledgements">Acknowledgements</a> below.</p>
 </blockquote>
 <p><code>mschart2</code> is a drop-in successor to the <a href="https://github.com/ardata-fr/mschart" class="external-link"><code>mschart</code></a> package. It provides a framework for easily creating charts for ‘Microsoft PowerPoint’ presentations, ‘Microsoft Word’ documents and ‘Microsoft Excel’ workbooks. It has to be used with package <a href="https://davidgohel.github.io/officer/" class="external-link"><code>officer</code></a> that will produce the charts in new or existing PowerPoint, Word or Excel files. With ‘Microsoft Charts’, the data is integrated into the document and linked to the chart. The result can be edited, annotated and resized. If the data is updated in the document, the chart is also updated.</p>
-<p><code>mschart2</code> keeps the full <code>mschart</code> API and adds native chart features that were previously unavailable, including trendlines, error bars and multi-level (nested) category axes.</p>
+<p><code>mschart2</code> keeps the full <code>mschart</code> API and adds native chart features that were previously unavailable, including trendlines, error bars, multi-level (nested) category axes, reference lines, richer titles and footers, a one-call font control, leader lines and per-point data labels.</p>
+<p>See <code><a href="articles/mschart2.html">vignette("mschart2")</a></code> for a full guided tour of the new features.</p>
 <div class="section level2">
 <h2 id="chart-types">Chart types<a class="anchor" aria-label="anchor" href="#chart-types"></a>
 </h2>
@@ -78,7 +80,7 @@
 <span></span>
 <span><span class="co"># Trendline (regression / fit line) on a scatter or line series</span></span>
 <span><span class="va">scatter</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ms_scatterchart.html">ms_scatterchart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">mtcars</span>, x <span class="op">=</span> <span class="st">"wt"</span>, y <span class="op">=</span> <span class="st">"mpg"</span><span class="op">)</span></span>
-<span><span class="va">scatter</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/chart_trendline.html">chart_trendline</a></span><span class="op">(</span><span class="va">scatter</span>, type <span class="op">=</span> <span class="st">"linear"</span>, dispRSqr <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">scatter</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/chart_trendline.html">chart_trendline</a></span><span class="op">(</span><span class="va">scatter</span>, type <span class="op">=</span> <span class="st">"linear"</span>, display_r_squared <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Error bars (fixed value, percentage, std dev / error, or custom vectors)</span></span>
 <span><span class="va">bars</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ms_barchart.html">ms_barchart</a></span><span class="op">(</span></span>
@@ -94,8 +96,112 @@
 <span>  sales   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">12</span>, <span class="fl">9</span>, <span class="fl">14</span>, <span class="fl">11</span>, <span class="fl">13</span>, <span class="fl">12</span>, <span class="fl">16</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">nc</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ms_barchart.html">ms_barchart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">nested</span>, x <span class="op">=</span> <span class="st">"quarter"</span>, y <span class="op">=</span> <span class="st">"sales"</span><span class="op">)</span></span>
-<span><span class="va">nc</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/chart_multilevel_axis.html">chart_multilevel_axis</a></span><span class="op">(</span><span class="va">nc</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"year"</span>, <span class="st">"quarter"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p>All three render as genuine, editable Microsoft Office chart elements, so they remain live when the underlying data is refreshed in the document.</p>
+<span><span class="va">nc</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/chart_multilevel_axis.html">chart_multilevel_axis</a></span><span class="op">(</span><span class="va">nc</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"year"</span>, <span class="st">"quarter"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Reference / target line at a constant value</span></span>
+<span><span class="va">bars</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/chart_reference_line.html">chart_reference_line</a></span><span class="op">(</span><span class="va">bars</span>, value <span class="op">=</span> <span class="fl">6</span>, label <span class="op">=</span> <span class="st">"Target"</span>, colour <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Rich title with subtitle + alignment, and a footer / source note</span></span>
+<span><span class="va">bars</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/chart_title.html">chart_title</a></span><span class="op">(</span><span class="va">bars</span>, title <span class="op">=</span> <span class="st">"Revenue"</span>, subtitle <span class="op">=</span> <span class="st">"by category"</span>,</span>
+<span>                    align <span class="op">=</span> <span class="st">"left"</span><span class="op">)</span></span>
+<span><span class="va">bars</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/chart_footer.html">chart_footer</a></span><span class="op">(</span><span class="va">bars</span>, text <span class="op">=</span> <span class="st">"Source: internal data"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Restyle every text element (title, axes, labels, legend, footer) at once</span></span>
+<span><span class="va">bars</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/chart_font.html">chart_font</a></span><span class="op">(</span><span class="va">bars</span>, family <span class="op">=</span> <span class="st">"Calibri"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Leader lines and per-point data-label control</span></span>
+<span><span class="va">pie</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ms_piechart.html">ms_piechart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>g <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span><span class="op">)</span>, v <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                   x <span class="op">=</span> <span class="st">"g"</span>, y <span class="op">=</span> <span class="st">"v"</span><span class="op">)</span></span>
+<span><span class="va">pie</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/chart_labels_leaders.html">chart_labels_leaders</a></span><span class="op">(</span><span class="va">pie</span>, show <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">bars</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/chart_labels_at.html">chart_labels_at</a></span><span class="op">(</span><span class="va">bars</span>, index <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>                        text <span class="op">=</span> <span class="fu">officer</span><span class="fu">::</span><span class="fu"><a href="https://davidgohel.github.io/officer/reference/fp_text.html" class="external-link">fp_text</a></span><span class="op">(</span>bold <span class="op">=</span> <span class="cn">TRUE</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Number-format helpers for axes and labels (no raw Excel codes needed)</span></span>
+<span><span class="va">bars</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/chart_ax_y.html">chart_ax_y</a></span><span class="op">(</span><span class="va">bars</span>, num_fmt <span class="op">=</span> <span class="fu"><a href="reference/num_formats.html">fmt_thousands</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>Every one renders as a genuine, editable Microsoft Office chart element, so they remain live when the underlying data is refreshed in the document.</p>
+<div class="section level3">
+<h3 id="capability-matrix">Capability matrix<a class="anchor" aria-label="anchor" href="#capability-matrix"></a>
+</h3>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th>Feature</th>
+<th>Function</th>
+<th align="center">New in mschart2</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Trendline / fit line</td>
+<td><code><a href="reference/chart_trendline.html">chart_trendline()</a></code></td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td>Error bars</td>
+<td><code><a href="reference/chart_error_bars.html">chart_error_bars()</a></code></td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td>Multi-level category axis</td>
+<td><code><a href="reference/chart_multilevel_axis.html">chart_multilevel_axis()</a></code></td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td>Reference / target line</td>
+<td><code><a href="reference/chart_reference_line.html">chart_reference_line()</a></code></td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td>Rich title + subtitle + alignment</td>
+<td><code><a href="reference/chart_title.html">chart_title()</a></code></td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td>Footer / source note</td>
+<td><code><a href="reference/chart_footer.html">chart_footer()</a></code></td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td>One-call font for all text</td>
+<td><code><a href="reference/chart_font.html">chart_font()</a></code></td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td>Data-label leader lines</td>
+<td><code><a href="reference/chart_labels_leaders.html">chart_labels_leaders()</a></code></td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td>Per-point data labels</td>
+<td><code><a href="reference/chart_labels_at.html">chart_labels_at()</a></code></td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td>Number-format helpers</td>
+<td>
+<code><a href="reference/num_formats.html">fmt_number()</a></code>, <code><a href="reference/num_formats.html">fmt_percent()</a></code>, …</td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td>Box plot, histogram, pareto</td>
+<td>
+<code><a href="reference/ms_boxplotchart.html">ms_boxplotchart()</a></code>, <code><a href="reference/ms_histogramchart.html">ms_histogramchart()</a></code>, <code><a href="reference/ms_paretochart.html">ms_paretochart()</a></code>
+</td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td>Treemap, sunburst, funnel, waterfall</td>
+<td>
+<code><a href="reference/ms_treemapchart.html">ms_treemapchart()</a></code>, <code><a href="reference/ms_sunburstchart.html">ms_sunburstchart()</a></code>, <code><a href="reference/ms_funnelchart.html">ms_funnelchart()</a></code>, <code><a href="reference/ms_waterfallchart.html">ms_waterfallchart()</a></code>
+</td>
+<td align="center">Yes</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 <div class="section level2">
 <h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>

@@ -25,8 +25,14 @@ to the chart. The result can be edited, annotated and resized. If the
 data is updated in the document, the chart is also updated.
 
 `mschart2` keeps the full `mschart` API and adds native chart features
-that were previously unavailable, including trendlines, error bars and
-multi-level (nested) category axes.
+that were previously unavailable, including trendlines, error bars,
+multi-level (nested) category axes, reference lines, richer titles and
+footers, a one-call font control, leader lines and per-point data
+labels.
+
+See
+[`vignette("mschart2")`](https://github.com/martinctc/mschart2/articles/mschart2.md)
+for a full guided tour of the new features.
 
 ## Chart types
 
@@ -63,7 +69,7 @@ library(officer)
 
 # Trendline (regression / fit line) on a scatter or line series
 scatter <- ms_scatterchart(data = mtcars, x = "wt", y = "mpg")
-scatter <- chart_trendline(scatter, type = "linear", dispRSqr = TRUE)
+scatter <- chart_trendline(scatter, type = "linear", display_r_squared = TRUE)
 
 # Error bars (fixed value, percentage, std dev / error, or custom vectors)
 bars <- ms_barchart(
@@ -80,11 +86,49 @@ nested <- data.frame(
 )
 nc <- ms_barchart(data = nested, x = "quarter", y = "sales")
 nc <- chart_multilevel_axis(nc, levels = c("year", "quarter"))
+
+# Reference / target line at a constant value
+bars <- chart_reference_line(bars, value = 6, label = "Target", colour = "red")
+
+# Rich title with subtitle + alignment, and a footer / source note
+bars <- chart_title(bars, title = "Revenue", subtitle = "by category",
+                    align = "left")
+bars <- chart_footer(bars, text = "Source: internal data")
+
+# Restyle every text element (title, axes, labels, legend, footer) at once
+bars <- chart_font(bars, family = "Calibri")
+
+# Leader lines and per-point data-label control
+pie <- ms_piechart(data = data.frame(g = c("A", "B"), v = c(3, 7)),
+                   x = "g", y = "v")
+pie <- chart_labels_leaders(pie, show = TRUE)
+bars <- chart_labels_at(bars, index = 1,
+                        text = officer::fp_text(bold = TRUE, color = "red"))
+
+# Number-format helpers for axes and labels (no raw Excel codes needed)
+bars <- chart_ax_y(bars, num_fmt = fmt_thousands())
 ```
 
-All three render as genuine, editable Microsoft Office chart elements,
+Every one renders as a genuine, editable Microsoft Office chart element,
 so they remain live when the underlying data is refreshed in the
 document.
+
+### Capability matrix
+
+| Feature | Function | New in mschart2 |
+|----|----|:--:|
+| Trendline / fit line | [`chart_trendline()`](https://github.com/martinctc/mschart2/reference/chart_trendline.md) | Yes |
+| Error bars | [`chart_error_bars()`](https://github.com/martinctc/mschart2/reference/chart_error_bars.md) | Yes |
+| Multi-level category axis | [`chart_multilevel_axis()`](https://github.com/martinctc/mschart2/reference/chart_multilevel_axis.md) | Yes |
+| Reference / target line | [`chart_reference_line()`](https://github.com/martinctc/mschart2/reference/chart_reference_line.md) | Yes |
+| Rich title + subtitle + alignment | [`chart_title()`](https://github.com/martinctc/mschart2/reference/chart_title.md) | Yes |
+| Footer / source note | [`chart_footer()`](https://github.com/martinctc/mschart2/reference/chart_footer.md) | Yes |
+| One-call font for all text | [`chart_font()`](https://github.com/martinctc/mschart2/reference/chart_font.md) | Yes |
+| Data-label leader lines | [`chart_labels_leaders()`](https://github.com/martinctc/mschart2/reference/chart_labels_leaders.md) | Yes |
+| Per-point data labels | [`chart_labels_at()`](https://github.com/martinctc/mschart2/reference/chart_labels_at.md) | Yes |
+| Number-format helpers | [`fmt_number()`](https://github.com/martinctc/mschart2/reference/num_formats.md), [`fmt_percent()`](https://github.com/martinctc/mschart2/reference/num_formats.md), … | Yes |
+| Box plot, histogram, pareto | [`ms_boxplotchart()`](https://github.com/martinctc/mschart2/reference/ms_boxplotchart.md), [`ms_histogramchart()`](https://github.com/martinctc/mschart2/reference/ms_histogramchart.md), [`ms_paretochart()`](https://github.com/martinctc/mschart2/reference/ms_paretochart.md) | Yes |
+| Treemap, sunburst, funnel, waterfall | [`ms_treemapchart()`](https://github.com/martinctc/mschart2/reference/ms_treemapchart.md), [`ms_sunburstchart()`](https://github.com/martinctc/mschart2/reference/ms_sunburstchart.md), [`ms_funnelchart()`](https://github.com/martinctc/mschart2/reference/ms_funnelchart.md), [`ms_waterfallchart()`](https://github.com/martinctc/mschart2/reference/ms_waterfallchart.md) | Yes |
 
 ## Example
 
@@ -328,3 +372,9 @@ project](https://github.com/ardata-fr/mschart) first.
 - [`us_indus_prod`](https://github.com/martinctc/mschart2/reference/us_indus_prod.md)
   : Index of US Industrial Production
 
+# Articles
+
+### All vignettes
+
+- [A tour of mschart2's new chart
+  features](https://github.com/martinctc/mschart2/articles/mschart2.md):
