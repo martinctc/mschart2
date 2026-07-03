@@ -1350,6 +1350,14 @@ format.ms_chart <- function(
   chart_area_properties <- sppr_content_xml(x$theme, what = "chart", ns = ns)
   xml_add_child(chart_area_node, as_xml_document(chart_area_properties))
 
+  if (!is.null(x$footer_settings)) {
+    chart_space_node <- xml_find_first(xml_doc, "//c:chartSpace")
+    xml_add_child(
+      chart_space_node,
+      as_xml_document(footer_user_shapes_ref())
+    )
+  }
+
   if (drop_ext_data) {
     xml_remove(xml_find_first(xml_doc, "//c:externalData"))
   }

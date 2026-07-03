@@ -71,7 +71,7 @@ chart_extra_parts.ms_chart <- function(
   content_type,
   part_root = "/ppt/charts"
 ) {
-  ""
+  write_footer_user_shapes(value, charts_dir, content_type, part_root)
 }
 #' @exportS3Method
 chart_extra_parts.ms_chart_ex <- function(

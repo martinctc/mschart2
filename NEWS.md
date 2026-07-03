@@ -58,6 +58,14 @@ API compatibility with `mschart` 0.5.0 and adds new native chart features.
   title and subtitle independently. This closes the request for left-aligned
   titles (issue #26) and adds subtitles (issue #37).
 
+* `chart_footer()` adds a footer (source note / caption) to the bottom of a
+  chart, for example `"Source: internal data, 2024"`. The footer is rendered
+  as a native chart text box in the chart's user-shapes drawing part
+  (`c:userShapes`), so it travels with the chart and stays editable in
+  PowerPoint, Word and Excel. Supports left / center / right alignment,
+  custom font styling and vertical position. This completes the footer half
+  of issue #37.
+
 ## Package
 
 * Rebranded from `mschart` to `mschart2`. All original authorship and the

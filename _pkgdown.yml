@@ -36,6 +36,7 @@ reference:
     contents:
     - chart_labels
     - chart_title
+    - chart_footer
   - title: Series visual settings
     contents:
     - starts_with("chart_data_")
