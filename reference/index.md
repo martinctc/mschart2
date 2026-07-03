@@ -68,6 +68,8 @@
   : Modify axis and plot labels
 - [`chart_title()`](https://github.com/martinctc/mschart2/reference/chart_title.md)
   : Rich chart title, subtitle and alignment
+- [`chart_footer()`](https://github.com/martinctc/mschart2/reference/chart_footer.md)
+  : Add a footer (source note) to a chart
 
 ## Series visual settings
 

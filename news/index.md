@@ -92,6 +92,15 @@ features.
   subtitles (issue
   [\#37](https://github.com/martinctc/mschart2/issues/37)).
 
+- [`chart_footer()`](https://github.com/martinctc/mschart2/reference/chart_footer.md)
+  adds a footer (source note / caption) to the bottom of a chart, for
+  example `"Source: internal data, 2024"`. The footer is rendered as a
+  native chart text box in the chart’s user-shapes drawing part
+  (`c:userShapes`), so it travels with the chart and stays editable in
+  PowerPoint, Word and Excel. Supports left / center / right alignment,
+  custom font styling and vertical position. This completes the footer
+  half of issue [\#37](https://github.com/martinctc/mschart2/issues/37).
+
 ### Package
 
 - Rebranded from `mschart` to `mschart2`. All original authorship and
