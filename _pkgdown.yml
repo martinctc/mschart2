@@ -70,6 +70,8 @@ navbar:
   title: mschart2
   type: default
   left:
+  - text: Get started
+    href: articles/mschart2.html
   - text: Function reference
     href: reference/index.html
   - text: User Documentation
