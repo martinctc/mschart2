@@ -70,6 +70,8 @@
   : Rich chart title, subtitle and alignment
 - [`chart_footer()`](https://github.com/martinctc/mschart2/reference/chart_footer.md)
   : Add a footer (source note) to a chart
+- [`chart_font()`](https://github.com/martinctc/mschart2/reference/chart_font.md)
+  : Set a base font for every text element of a chart
 
 ## Series visual settings
 

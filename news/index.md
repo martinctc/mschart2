@@ -101,6 +101,19 @@ features.
   custom font styling and vertical position. This completes the footer
   half of issue [\#37](https://github.com/martinctc/mschart2/issues/37).
 
+- [`chart_font()`](https://github.com/martinctc/mschart2/reference/chart_font.md)
+  applies a font family - and, optionally, a size, colour, bold or
+  italic - to *every* text element of a chart (title, subtitle, axis
+  titles, axis tick labels, legend, data table and data labels) in a
+  single call, instead of threading an
+  [`fp_text()`](https://davidgohel.github.io/officer/reference/fp_text.html)
+  through every slot of
+  [`mschart_theme()`](https://github.com/martinctc/mschart2/reference/set_theme.md).
+  Only the properties supplied are changed, so the font family can be
+  switched while preserving the theme’s relative sizing. Works on
+  classical and chartEx charts. (Axis titles already accept spaces and
+  special characters such as `#`, `&` and parentheses.)
+
 ### Package
 
 - Rebranded from `mschart` to `mschart2`. All original authorship and
